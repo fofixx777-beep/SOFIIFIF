@@ -1,0 +1,6 @@
+{
+  "name": "GreenAir AI",
+  "description": "Sistema web dinámico de parques urbanos, plazas, calidad del aire en tiempo real y asistente inteligente con Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
