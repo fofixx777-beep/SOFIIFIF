@@ -488,6 +488,7 @@ export default function App() {
           <div className="lg:col-span-7 space-y-6">
             <ParkMap
               apiKey={mapsApiKey}
+              forceFallback={mapsQuotaExceeded}
               spaces={filteredSpaces}
               selectedSpace={selectedSpace}
               onSelectSpace={handleSelectSpace}
@@ -514,7 +515,7 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#54685e]">
           <span>GreenAir AI · Catálogo urbano y monitoreo ambiental</span>
           <span>
-            Datos ambientales en vivo vía Open-Meteo Air Quality / WAQI · Mapas vía Google Maps Platform
+            Datos ambientales en vivo vía Open-Meteo Air Quality / WAQI · Mapas vía Google Maps Platform / OpenStreetMap
           </span>
         </div>
       </footer>

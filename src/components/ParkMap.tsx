@@ -11,8 +11,9 @@ import {
   useMap,
   useMapsLibrary,
 } from '@vis.gl/react-google-maps';
-import { Accessibility, MapPin } from 'lucide-react';
+import { Accessibility } from 'lucide-react';
 import type { RecreationalSpace } from '../types/greenair';
+import { OpenStreetMapFallback } from './OpenStreetMapFallback';
 
 type AdvancedMarkerInstance = NonNullable<
   ReturnType<typeof useAdvancedMarkerRef>[1]
@@ -20,6 +21,7 @@ type AdvancedMarkerInstance = NonNullable<
 
 interface ParkMapProps {
   apiKey: string;
+  forceFallback?: boolean;
   spaces: RecreationalSpace[];
   selectedSpace: RecreationalSpace | null;
   onSelectSpace: (space: RecreationalSpace) => void;
@@ -146,15 +148,11 @@ function InteractiveMapCanvas({
     status === APILoadingStatus.AUTH_FAILURE
   ) {
     return (
-      <div className="h-[340px] sm:h-[400px] lg:h-[430px] w-full flex flex-col items-center justify-center bg-[#f1f5f3] p-6 text-center">
-        <MapPin className="w-7 h-7 text-[#54685e] mb-2" aria-hidden="true" />
-        <p className="text-sm font-semibold text-[#0f1f18]">
-          No se pudo inicializar Google Maps
-        </p>
-        <p className="text-xs text-[#54685e] mt-1 max-w-md">
-          Verifica que la clave de Google Maps Platform esté habilitada para Maps JavaScript API y autorizada para este dominio.
-        </p>
-      </div>
+      <OpenStreetMapFallback
+        spaces={spaces}
+        selectedSpace={selectedSpace}
+        onSelectSpace={onSelectSpace}
+      />
     );
   }
 
@@ -218,6 +216,7 @@ function InteractiveMapCanvas({
 
 export function ParkMap({
   apiKey,
+  forceFallback = false,
   spaces,
   selectedSpace,
   onSelectSpace,
@@ -257,7 +256,7 @@ export function ParkMap({
         </div>
       </div>
 
-      {apiKey ? (
+      {apiKey && !forceFallback ? (
         <APIProvider
           apiKey={apiKey}
           libraries={['marker']}
@@ -271,15 +270,11 @@ export function ParkMap({
           />
         </APIProvider>
       ) : (
-        <div className="h-[340px] sm:h-[400px] lg:h-[430px] w-full flex flex-col items-center justify-center bg-[#f1f5f3] p-6 text-center">
-          <MapPin className="w-7 h-7 text-[#54685e] mb-2" aria-hidden="true" />
-          <p className="text-sm font-semibold text-[#0f1f18]">
-            Clave de Google Maps pendiente de configuración
-          </p>
-          <p className="text-xs text-[#54685e] mt-1 max-w-md">
-            Configura la variable <code className="font-mono">VITE_GOOGLE_MAPS_API_KEY</code> para renderizar los marcadores interactivos en Google Maps.
-          </p>
-        </div>
+        <OpenStreetMapFallback
+          spaces={spaces}
+          selectedSpace={selectedSpace}
+          onSelectSpace={onSelectSpace}
+        />
       )}
     </section>
   );
